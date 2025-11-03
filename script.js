@@ -94,8 +94,17 @@ nextBtn.addEventListener("click", () => {
 function showResults() {
   quizBox.classList.add("hidden");
   resultBox.classList.remove("hidden");
-  scoreText.textContent = `You scored ${score} out of ${questions.length}`;
+  const accuracy = ((score / questions.length) * 100).toFixed(1);
+  let remark = "";
+
+  if (accuracy >= 80) remark = "Excellent!";
+  else if (accuracy >= 60) remark = "Good job!";
+  else if (accuracy >= 40) remark = "Keep practicing!";
+  else remark = "Try harder next time!";
+
+  scoreText.textContent = `You scored ${score}/${questions.length} (${accuracy}%) - ${remark}`;
 }
+
 
 restartBtn.addEventListener("click", () => {
   currentQuestion = 0;
