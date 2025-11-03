@@ -33,7 +33,38 @@ const questions = [
       "Colorful Style Sheets"
     ],
     answer: "Cascading Style Sheets"
-  }
+  },
+  {
+  question: "What does JS stand for?",
+  options: ["Java Source", "JavaScript", "Just Script", "Joint System"],
+  answer: "JavaScript"
+},
+{
+  question: "Which tag is used to link JavaScript in HTML?",
+  options: ["<link>", "<script>", "<js>", "<code>"],
+  answer: "<script>"
+},
+{
+  question: "What symbol starts a comment in JavaScript?",
+  options: ["#", "//", "<!--", "--"],
+  answer: "//"
+},
+{
+  question: "Which method adds an element to the end of an array?",
+  options: ["push()", "pop()", "shift()", "add()"],
+  answer: "push()"
+},
+{
+  question: "Which of these is a JavaScript data type?",
+  options: ["Number", "Style", "Link", "TextFile"],
+  answer: "Number"
+},
+{
+  question: "Which keyword declares a constant variable?",
+  options: ["let", "var", "constant", "const"],
+  answer: "const"
+}
+
 ];
 
 let currentQuestion = 0;
