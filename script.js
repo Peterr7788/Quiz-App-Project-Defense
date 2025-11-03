@@ -1,3 +1,23 @@
+let timeLeft = 30;
+const timerElement = document.getElementById("timer");
+let timerInterval;
+
+function startTimer() {
+  timeLeft = 30;
+  timerElement.textContent = `Time: ${timeLeft}s`;
+
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    timerElement.textContent = `Time: ${timeLeft}s`;
+    if (timeLeft === 0) {
+      clearInterval(timerInterval);
+      nextBtn.click(); // Auto-move when time ends
+    }
+  }, 1000);
+}
+
+
 const questions = [
   {
     question: "What does HTML stand for?",
@@ -95,6 +115,8 @@ function showResults() {
   quizBox.classList.add("hidden");
   resultBox.classList.remove("hidden");
   scoreText.textContent = `You scored ${score} out of ${questions.length}`;
+  clearInterval(timerInterval);
+
 }
 
 restartBtn.addEventListener("click", () => {
@@ -107,3 +129,6 @@ restartBtn.addEventListener("click", () => {
 });
 
 loadQuestion();
+
+startTimer();
+
